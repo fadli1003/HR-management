@@ -1,0 +1,21 @@
+# Folder Dependensi & Build
+node_modules/
+vendor/
+public/build/
+public/storage/
+storage/
+bootstrap/cache/
+
+# File Environment & Lock
+.env
+.env.example
+composer.lock
+package-lock.json
+
+# Folder IDE
+.vscode/
+.idea/
+
+# Assets yang sudah di-compile
+public/css/
+public/js/
