@@ -8,7 +8,7 @@ use App\Models\Karyawan;
 use Livewire\Component;
 
 class Create extends Component
-{   
+{
     public $karyawan;
     public $departement_id;
 
@@ -16,7 +16,7 @@ class Create extends Component
     {
         return [
             'karyawan.nama' => 'required|string|max:255',
-            'karyawan.email' => 'required|email|max:255',
+            'karyawan.email' => 'required|email|max:255|unique:email',
             'karyawan.no_hp' => 'required|string|max:255',
             'karyawan.alamat' => 'required|string|max:255',
             'karyawan.jabatan_id' => 'required|exists:jabatans,id',

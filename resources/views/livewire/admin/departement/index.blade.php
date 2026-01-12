@@ -21,8 +21,8 @@
                 <tr>
                     <td>{{ $d->id }}</td>
                     <td>{{ $d->nama }}</td>
-                    <td>{{ $d->jabatan->count() }}</td>
-                    <td>{{ $d->jabatan->flatMap->karyawan->count() }}</td>
+                    <td>{{ $d->jabatans->count() }}</td>
+                    <td>{{ $d->jabatans->flatMap->karyawans->count() }}</td>
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('departement.edit', $d->id)" />

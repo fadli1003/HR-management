@@ -24,7 +24,7 @@
                     <td>{{ $key + 1 }}</td>
                     <td>{{ $j->jabatan }}</td>
                     <td>{{ $j->departement->nama }}</td>
-                    <td>{{ $j->karyawan->count() }}</td>
+                    <td>{{ $j->karyawans->count() }}</td>
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('jabatan.edit', $j->id)" />

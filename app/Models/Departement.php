@@ -13,14 +13,14 @@ class Departement extends Model
         'perusahaan_id',
     ];
 
-    public function jabatan(): HasMany
+    public function jabatans(): HasMany
     {
         return $this->hasMany(Jabatan::class);
     }
 
-    public function karyawan()
+    public function karyawans(): HasMany
     {
-        return $this->throughJabatan()->hasKaryawan();
+        return $this->throughJabatans()->hasKaryawan();
     }
 
     public function scopeInPerusahaan($query)

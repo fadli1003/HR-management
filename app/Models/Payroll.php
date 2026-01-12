@@ -12,12 +12,12 @@ class Payroll extends Model
         return $this->belongsTo(Perusahaan::class);
     }
 
-    public function gaji()
+    public function gajis()
     {
         return $this->hasMany(Gaji::class);
     }
 
-    public function pembayaran()
+    public function pembayarans()
     {
         return $this->hasMany(Pembayaran::class);
     }
@@ -26,12 +26,12 @@ class Payroll extends Model
         return $query->where('perusahaan_id', $this->perusahaan_id);
     }
 
-    public function getAtributBulanTahun()
+    public function getAttributeBulanTahun()
     {
         return $this->tahun . '-' . $this->bulan;
     }
 
-    public function getAtributBulanString()
+    public function getAttributeBulanString()
     {
         return Carbon::parse($this->bulan_tahun)->format('F Y');
     }

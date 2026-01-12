@@ -11,6 +11,7 @@
     <x-tambahan.table>
         <x-slot:thead>
             <tr>
+                <th>no</th>
                 <th class="rounded-tl-md">Id</th>
                 <th>Nama</th>
                 <th>Jabatan</th>
@@ -21,6 +22,7 @@
         <x-slot:tbody>
             @foreach ($karyawan as $key => $k)
                 <tr>
+                    <td>{{$key + 1}}</td>
                     <td>{{ $k->id }}</td>
                     <td>{{ $k->nama }}</td>
                     <td>{{ $k->jabatan->jabatan }}</td>
@@ -28,8 +30,12 @@
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('karyawan.edit', $k->id)" />
-                            <flux:button variant="danger" class="cursor-pointer" icon="trash"
-                                wire:click="delete({{ $k->id }})" />
+                            <flux:button
+                              variant="danger"
+                              class="cursor-pointer"
+                              icon="trash"
+                              wire:click="delete({{ $k->id }})"
+                            />
                         </div>
                     </td>
                 </tr>
@@ -38,5 +44,5 @@
         <x-slot:t_links>{{ $karyawan->links() }}</x-slot:t_links>
     </x-tambahan.table>
 
-        
+
 </div>

@@ -17,7 +17,7 @@
                     <option value="{{ $d->id }}">{{ $d->nama }}</option>
                 @endforeach
         </flux:select>
-        <flux:input label="Nama Jabatan" wire:model.live="jabatan.jabatan" :invalid="$errors->has('jabatan.jabatan')" type="text" />
+        <flux:input label="Nama Jabatan" wire:model="jabatan.jabatan" :invalid="$errors->has('jabatan.jabatan')" type="text" />
         <flux:button variant="filled" type="submit">Simpan</flux:button>
     </form>
 </div>

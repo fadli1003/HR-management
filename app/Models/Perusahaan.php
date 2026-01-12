@@ -19,12 +19,12 @@ class Perusahaan extends Model
         return $this->belongsToMany(User::class, 'pengguna_perusahaan');
     }
 
-    public function departement(): HasMany
+    public function departements(): HasMany
     {
         return $this->hasMany(Departement::class, 'perusahaan_id');
     }
 
-    public function jabatan(): HasMany
+    public function jabatans(): HasMany
     {
         return $this->throughDepartement()->hasJabatan();
     }

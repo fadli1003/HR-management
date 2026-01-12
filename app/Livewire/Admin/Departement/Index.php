@@ -18,7 +18,7 @@ class Index extends Component
     public function render()
     {
         return view('livewire.admin.departement.index', [
-            'departement' => Departement::inPerusahaan()->paginate(2)
+            'departement' => Departement::inPerusahaan()->paginate(10)
         ]);
     }
 }

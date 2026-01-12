@@ -6,7 +6,7 @@
         <flux:separator />
     </div>
     <form wire:submit.prevent="save" class="my-6 w-full space-y-6">
-        <flux:input label="Nama Departement" wire:model.live="departement.nama" :invalid="$errors->has('departement.nama')" type="text" />
+        <flux:input label="Nama Departement" wire:model="departement.nama" :invalid="$errors->has('departement.nama')" type="text" />
         <flux:button variant="filled" type="submit">Simpan</flux:button>
     </form>
 </div>

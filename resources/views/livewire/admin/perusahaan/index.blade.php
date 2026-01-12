@@ -33,7 +33,7 @@
                     <td>
                         <img src="{{ $p->logo_url }}" alt="">{{ $p->nama }}
                     </td>
-                    <td>{{ $p->departement->flatMap->jabatan->flatMap->karyawan->count() }}</td>
+                    <td>{{ $p->departements->flatMap->jabatans->flatMap->karyawans->count() }}</td>
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('perusahaan.edit', $p->id)" />

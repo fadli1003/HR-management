@@ -16,7 +16,7 @@ class Jabatan extends Model
     {
         return $this->belongsTo(Departement::class);
     }
-    public function karyawan()
+    public function karyawans()
     {
         return $this->hasMany(Karyawan::class);
     }
