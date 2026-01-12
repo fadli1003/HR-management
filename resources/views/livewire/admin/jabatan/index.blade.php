@@ -28,8 +28,12 @@
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('jabatan.edit', $j->id)" />
-                            <flux:button variant="danger" class="cursor-pointer" icon="trash"
-                                wire:click="delete({{ $j->id }})" onclick="confirm('yakin ingin menghapus data ini?')" />
+                            <flux:button variant="danger"
+                              class="cursor-pointer"
+                              icon="trash"
+                              wire:click="delete({{ $j->id }})"
+                              onclick="confirm('yakin ingin menghapus data ini?')"
+                            />
                         </div>
                     </td>
                 </tr>

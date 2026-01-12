@@ -41,8 +41,12 @@
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('kontrak.edit', $kontraks->id)" />
-                            <flux:button variant="danger" class="cursor-pointer" icon="trash"
-                                wire:click="delete({{ $kontraks->id }})" />
+                            <flux:button
+                              variant="danger"
+                              class="cursor-pointer"
+                              icon="trash"
+                              wire:click="delete({{ $kontraks->id }})"
+                            />
                         </div>
                     </td>
                 </tr>

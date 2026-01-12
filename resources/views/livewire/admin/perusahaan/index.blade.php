@@ -1,21 +1,19 @@
 @section('page-title', 'Perusahaan')
 <div>
-    <div class="relative w-full mb-6">
-        <flux:heading size='xl'>
-            <div class="flex justify-between">
-                Perusahaan
-                @if($errors->any())
-                    @foreach ($errors->all() as $error)
-                        <span class="text-red-500 text-sm">{{ $errors }}</span>
-                    @endforeach
-                @endif
-            </div>
-        </flux:heading>
-        <flux:subheading size='lg' class="mb-6">
-            Daftar Perusahaan
-        </flux:subheading>
-        <flux:separator />
-    </div>
+  <div class="relative w-full mb-6">
+    <flux:heading size='xl'>
+      <div class="flex justify-between">
+        Perusahaan
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                <span class="text-red-500 text-sm">{{ $errors }}</span>
+            @endforeach
+        @endif
+      </div>
+    </flux:heading>
+    <flux:subheading size='lg' class="mb-6"> Daftar Perusahaan </flux:subheading>
+    <flux:separator />
+  </div>
 
     <x-tambahan.table>
         <x-slot:thead>
@@ -29,17 +27,19 @@
         <x-slot:tbody class="text-center">
             @foreach ($perusahaan as $key => $p)
                 <tr>
-                    <td>{{ $key+1 }}</td>
+                    <td>{{ $key + 1 }}</td>
                     <td>
-                        <img src="{{ $p->logo_url }}" alt="">{{ $p->nama }}
+                        <img src="{{ $p->logo_url }}" alt="logo" class="size-4">{{ $p->nama }}
                     </td>
                     <td>{{ $p->departements->flatMap->jabatans->flatMap->karyawans->count() }}</td>
-                    <td>
-                        <div>
-                            <flux:button icon="pencil" :href="route('perusahaan.edit', $p->id)" />
-                            <flux:button variant="danger" class="cursor-pointer" icon="trash"
-                                wire:click="delete({{ $p->id }})" />
-                        </div>
+                    <td class="flex gap-3 justify-center">
+                      <flux:button icon="pencil" :href="route('perusahaan.edit', $p->id)" />
+                      <flux:button
+                        variant="danger"
+                        class="cursor-pointer"
+                        icon="trash"
+                        wire:click="delete({{ $p->id }})"
+                      />
                     </td>
                 </tr>
             @endforeach
