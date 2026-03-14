@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Jabatan extends Model
 {
@@ -12,11 +14,11 @@ class Jabatan extends Model
         'departement_id',
     ];
 
-    public function departement()
+    public function departement() : BelongsTo
     {
         return $this->belongsTo(Departement::class);
     }
-    public function karyawan()
+    public function karyawan() : HasMany
     {
         return $this->hasMany(Karyawan::class);
     }

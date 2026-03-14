@@ -4,7 +4,7 @@
         <flux:heading size='xl'>
             <div class="flex justify-between">
                 Perusahaan
-                @if($errors->any())
+                @if ($errors->any())
                     @foreach ($errors->all() as $error)
                         <span class="text-red-500 text-sm">{{ $errors }}</span>
                     @endforeach
@@ -29,9 +29,12 @@
         <x-slot:tbody class="text-center">
             @foreach ($perusahaan as $key => $p)
                 <tr>
-                    <td>{{ $key+1 }}</td>
+                    <td>{{ $key + 1 }}</td>
                     <td>
-                        <img src="{{ $p->logo_url }}" alt="">{{ $p->nama }}
+                        <div class="item-center flex gap-3 h-full">
+                            <img src="{{ $p->logo_url }}" alt="logo" class="size-5">
+                            <span class="font-bold text-[15px] capitalize">{{ $p->nama }}</span>
+                        </div>
                     </td>
                     <td>{{ $p->departement->flatMap->jabatan->flatMap->karyawan->count() }}</td>
                     <td>

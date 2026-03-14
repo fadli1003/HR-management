@@ -30,6 +30,7 @@
     --color-accent: var(--color-neutral-800);
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
+    --color-accent-secondary: var(--color-neutral-800)
 }
 
 @layer theme {
@@ -37,6 +38,7 @@
         --color-accent: var(--color-white);
         --color-accent-content: var(--color-white);
         --color-accent-foreground: var(--color-neutral-800);
+        --color-accent-secondary: var(--color-neutral-200)
     }
 }
 
@@ -50,6 +52,12 @@
         border-color: var(--color-gray-200, currentColor);
     }
 }
+
+/* @layer components {
+    optgroup {
+        @apply text-blue-200;
+    }
+} */
 
 [data-flux-field]:not(ui-radio, ui-checkbox) {
     @apply grid gap-2;

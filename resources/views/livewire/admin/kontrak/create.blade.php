@@ -10,24 +10,37 @@
     </div>
     <form wire:submit="save" class="my-6 w-full space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <flux:select label="Departement" wire:model="departement_id" :invalid="$errors->has('departement_id')">
+            <flux:select label="Departement" wire:model.live="departement_id" :invalid="$errors->has('departement_id')">
                 <option selected>Pilih Departement</option>
                     @foreach ($departement as $d)
                         <option value="{{ $d->id }}">{{ $d->nama }}</option>
                     @endforeach
             </flux:select>
-            <flux:select label="Jabatan" wire:model="kontrak.jabatan_id" :invalid="$errors->has('kontrak.jabatan_id')">
+            <flux:select label="Jabatan" wire:model.live="kontrak.jabatan_id" :invalid="$errors->has('kontrak.jabatan_id')">
                 <option selected>Pilih jabatan</option>
                     @foreach ($jabatan as $j)
                         <option value="{{ $j->id }}">{{ $j->jabatan }}</option>
                     @endforeach
-            </flux:select>            
-            <flux:select label="Karyawan" wire:model="kontrak.karyawan_id" :invalid="$errors->has('kontrak.karyawan_id')">
-                <option selected>Pilih karyawan</option>                    
+            </flux:select>
+            <flux:select label="Karyawan" wire:model="kontrak.karyawan_id" :invalid="$errors->has('kontrak.karyawan_id')" class="bg-background">
+                <option selected>Pilih karyawan</option>
+                @if($this->departement_id)
+                    <optgroup label="Karyawan di Departement ini" class="bg-accent-foreground">
+                        @foreach ($k_by_d as $k)
+                            <option value="{{ $k->id }}">{{$k->nama}}</option>
+                        @endforeach
+                    </optgroup>
+                    <optgroup label="Karyawan departement lain" class="bg-accent-content text-accent-foreground">
+                        @foreach ($karyawan->diff($k_by_d) as $k)
+                            <option value="{{ $k->id }}">{{ $k->nama }}</option>
+                        @endforeach
+                    </optgroup>
+                @else
                     @foreach ($karyawan as $k)
-                        <option value="{{ $k->id }}">{{ $k->nama }}</option>
-                    @endforeach                    
-            </flux:select>       
+                        <option value="{{ $k->id }}">{{ $k->nama }} </option>
+                    @endforeach
+                @endif
+            </flux:select>
             <flux:input label="Mulai kontrak" wire:model.live="kontrak.awal_kontrak" :invalid="$errors->has('kontrak.awal_kontrak')" type="date" />
             <flux:input label="Selesai kontrak" wire:model.live="kontrak.selesai_kontrak" :invalid="$errors->has('kontrak.selesai_kontrak')" type="date" />
             <flux:select label="Tipe Harga untuk kontrak" wire:model="kontrak.tipe_harga" :invalid="$errors->has('kontrak.tipe_harga')">

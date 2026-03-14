@@ -29,7 +29,7 @@ class Perusahaan extends Model
         return $this->throughDepartement()->hasJabatan();
     }
 
-    public function logo()
+    public function getLogoUrlAttribute(): string
     {
         return $this->logo ? asset('storage/' . $this->logo) : asset('img/logo_default.png');
     }

@@ -20,7 +20,8 @@ class Departement extends Model
 
     public function karyawan()
     {
-        return $this->throughJabatan()->hasKaryawan();
+        // return $this->throughJabatan()->hasKaryawan();
+        return $this->hasManyThrough(Karyawan::class, Jabatan::class);
     }
 
     public function scopeInPerusahaan($query)

@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin\Kontrak;
 
 use App\Models\Departement;
+use App\Models\Jabatan;
 use App\Models\Karyawan;
 use App\Models\Kontrak;
 use Livewire\Component;
@@ -44,9 +45,17 @@ class Create extends Component
     {
         $karyawan = Karyawan::inPerusahaan()->cariByNama($this->cari)->get();
         $departement = Departement::inPerusahaan()->get();
-        $jabatan = $this->departement_id ? Departement::find($this->departement_id)->jabatan : collect();
+        $dept = Departement::find($this->departement_id);
+        $jabatan = $dept ? $dept->jabatan : collect([]);
+        // $karyawan_by_dept = Karyawan::inPerusahaan()->when($this->departement_id, function($query) {
+        //     return $query->whereHas('jabatan', function($q) {
+        //         $q->where('departement_id', $this->departement_id);
+        //     });
+        // })->get();
+        $karyawan_by_dept = $dept ? $dept->karyawan : $karyawan;
         return view('livewire.admin.kontrak.create', [
             'karyawan' => $karyawan,
+            'k_by_d' => $karyawan_by_dept,
             'departement' => $departement,
             'jabatan' => $jabatan,
         ]);
