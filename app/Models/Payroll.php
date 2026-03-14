@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Payroll extends Model
 {
+    use SoftDeletes;
     public function perusahaan()
     {
         return $this->belongsTo(Perusahaan::class);
@@ -26,7 +28,7 @@ class Payroll extends Model
         return $query->where('perusahaan_id', $this->perusahaan_id);
     }
 
-    public function getAtributBulanTahun() 
+    public function getAtributBulanTahun()
     {
         return $this->tahun . '-' . $this->bulan;
     }
