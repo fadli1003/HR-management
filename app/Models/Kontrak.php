@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Kontrak extends Model
 {
-    use SoftDeletes;
+
    protected $fillable = [
         'awal_kontrak',
         'selesai_kontrak',
@@ -31,7 +31,7 @@ class Kontrak extends Model
             $q->inPerusahaan();
         });
    }
-   public function getAttributeDurasi()
+   public function getDurasiAttribute()
    {
         return Carbon::parse($this->awal_kontrak)->diffForHumans($this->selesai_kontrak);
    }

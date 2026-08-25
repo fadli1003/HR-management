@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('logo')->nullable();
             $table->string('website')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

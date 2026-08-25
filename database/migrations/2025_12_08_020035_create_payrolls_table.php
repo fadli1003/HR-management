@@ -17,6 +17,7 @@ return new class extends Migration
             $table->year('tahun');
             $table->unsignedTinyInteger('bulan');
             $table->unique(['perusahaan_id', 'tahun', 'bulan']);
+            $table->softDeletes();
             $table->timestamps();
         });
     }

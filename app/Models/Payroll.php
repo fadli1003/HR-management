@@ -28,12 +28,12 @@ class Payroll extends Model
         return $query->where('perusahaan_id', $this->perusahaan_id);
     }
 
-    public function getAtributBulanTahun()
+    public function getBulanTahunAttribute()
     {
         return $this->tahun . '-' . $this->bulan;
     }
 
-    public function getAtributBulanString()
+    public function getBulanStringAttribute()
     {
         return Carbon::parse($this->bulan_tahun)->format('F Y');
     }
