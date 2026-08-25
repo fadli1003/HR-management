@@ -20,7 +20,11 @@ class Index extends Component
     {
         // $jabatan = Jabatan::inPerusahaan()->where('departement_id', $this->departement_id)->get();
         return view('livewire.admin.jabatan.index', [
+<<<<<<< HEAD
             'jabatan' => Jabatan::inPerusahaan()->paginate(10)
+=======
+            'jabatan' => Jabatan::inPerusahaan()->orderBy('departement_id')->latest()->paginate(10)
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
         ]);
     }
 }

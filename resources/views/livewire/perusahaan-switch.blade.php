@@ -15,7 +15,11 @@ new class extends Component {
     {
         session(['perusahaan_id' => $this->sesi_perusahaan->id]);
         return $this->redirectIntended(URL::previous(), true);
+<<<<<<< HEAD
     }
+=======
+    }   
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 }; ?>
 
 <div>

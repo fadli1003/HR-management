@@ -14,9 +14,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'perusahaan.konteks' => HasPerusahaanKonteks::class,
+<<<<<<< HEAD
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+=======
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

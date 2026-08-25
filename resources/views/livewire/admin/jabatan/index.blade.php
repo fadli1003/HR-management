@@ -24,12 +24,25 @@
                     <td>{{ $key + 1 }}</td>
                     <td>{{ $j->jabatan }}</td>
                     <td>{{ $j->departement->nama }}</td>
+<<<<<<< HEAD
                     <td>{{ $j->karyawan->count() }}</td>
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('jabatan.edit', $j->id)" />
                             <flux:button variant="danger" class="cursor-pointer" icon="trash"
                                 wire:click="delete({{ $j->id }})" onclick="confirm('yakin ingin menghapus data ini?')" />
+=======
+                    <td>{{ $j->karyawans->count() }}</td>
+                    <td>
+                        <div>
+                            <flux:button icon="pencil" :href="route('jabatan.edit', $j->id)" />
+                            <flux:button variant="danger"
+                              class="cursor-pointer"
+                              icon="trash"
+                              wire:click="delete({{ $j->id }})"
+                              onclick="confirm('yakin ingin menghapus data ini?')"
+                            />
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
                         </div>
                     </td>
                 </tr>

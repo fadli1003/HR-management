@@ -8,12 +8,19 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+<<<<<<< HEAD
 use Spatie\Permission\Traits\HasRoles;
+=======
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
+<<<<<<< HEAD
     use HasFactory, Notifiable, TwoFactorAuthenticatable, HasRoles;
+=======
+    use HasFactory, Notifiable, TwoFactorAuthenticatable;
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 
     /**
      * The attributes that are mass assignable.

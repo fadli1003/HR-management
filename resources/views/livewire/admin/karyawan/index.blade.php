@@ -11,6 +11,10 @@
     <x-tambahan.table>
         <x-slot:thead>
             <tr>
+<<<<<<< HEAD
+=======
+                <th>no</th>
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
                 <th class="rounded-tl-md">Id</th>
                 <th>Nama</th>
                 <th>Jabatan</th>
@@ -21,6 +25,10 @@
         <x-slot:tbody>
             @foreach ($karyawan as $key => $k)
                 <tr>
+<<<<<<< HEAD
+=======
+                    <td>{{$key + 1}}</td>
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
                     <td>{{ $k->id }}</td>
                     <td>{{ $k->nama }}</td>
                     <td>{{ $k->jabatan->jabatan }}</td>
@@ -28,8 +36,17 @@
                     <td>
                         <div>
                             <flux:button icon="pencil" :href="route('karyawan.edit', $k->id)" />
+<<<<<<< HEAD
                             <flux:button variant="danger" class="cursor-pointer" icon="trash"
                                 wire:click="delete({{ $k->id }})" />
+=======
+                            <flux:button
+                              variant="danger"
+                              class="cursor-pointer"
+                              icon="trash"
+                              wire:click="delete({{ $k->id }})"
+                            />
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
                         </div>
                     </td>
                 </tr>
@@ -38,5 +55,9 @@
         <x-slot:t_links>{{ $karyawan->links() }}</x-slot:t_links>
     </x-tambahan.table>
 
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 </div>

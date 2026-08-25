@@ -1,7 +1,10 @@
 <?php
 
 use App\Livewire\Admin;
+<<<<<<< HEAD
 use Faker\Factory;
+=======
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
@@ -10,10 +13,13 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+<<<<<<< HEAD
 // Route::view('dashboard', 'dashboard')
 //     ->middleware(['auth', 'verified'])
 //     ->name('dashboard');
 
+=======
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 // admin
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', Admin\Dashboard::class)->name('dashboard');
@@ -56,7 +62,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/', Admin\Pembayaran\Index::class)->name('index');
             Route::get('/{id}/show', Admin\Pembayaran\Index::class)->name('show');
         });
+<<<<<<< HEAD
     });  
+=======
+    });
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 });
 
 Route::middleware(['auth'])->group(function () {

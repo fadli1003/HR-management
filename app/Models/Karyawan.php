@@ -35,6 +35,7 @@ class Karyawan extends Model
     {
         return $query->where('nama', 'like', '%' . $nama . '%');
     }
+<<<<<<< HEAD
     public function gaji()
     {
         return $this->hasMany(Gaji::class);
@@ -44,6 +45,17 @@ class Karyawan extends Model
         return $this->hasMany(Pembayaran::class);
     }
     public function kontrak()
+=======
+    public function gajis()
+    {
+        return $this->hasMany(Gaji::class);
+    }
+    public function pembayarans()
+    {
+        return $this->hasMany(Pembayaran::class);
+    }
+    public function kontraks()
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
     {
         return $this->hasMany(Kontrak::class);
     }
@@ -51,7 +63,11 @@ class Karyawan extends Model
     {
         $awal_kontrak = $awal_kontrak ?? now();
         $selesai_kontrak = $selesai_kontrak ?? now();
+<<<<<<< HEAD
         return $this->kontrak()->where('awal_kontrak', '<=', $awal_kontrak)
+=======
+        return $this->kontraks()->where('awal_kontrak', '<=', $awal_kontrak)
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
                             ->where('selesai_kontrak', '>=', $selesai_kontrak)
                             ->first();
     }

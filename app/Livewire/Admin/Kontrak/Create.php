@@ -3,13 +3,20 @@
 namespace App\Livewire\Admin\Kontrak;
 
 use App\Models\Departement;
+<<<<<<< HEAD
 use App\Models\Jabatan;
+=======
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 use App\Models\Karyawan;
 use App\Models\Kontrak;
 use Livewire\Component;
 
 class Create extends Component
+<<<<<<< HEAD
 {
+=======
+{   
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
     public $kontrak;
     public $cari = '';
     public $departement_id;
@@ -45,6 +52,7 @@ class Create extends Component
     {
         $karyawan = Karyawan::inPerusahaan()->cariByNama($this->cari)->get();
         $departement = Departement::inPerusahaan()->get();
+<<<<<<< HEAD
         $dept = Departement::find($this->departement_id);
         $jabatan = $dept ? $dept->jabatan : collect([]);
         // $karyawan_by_dept = Karyawan::inPerusahaan()->when($this->departement_id, function($query) {
@@ -56,6 +64,12 @@ class Create extends Component
         return view('livewire.admin.kontrak.create', [
             'karyawan' => $karyawan,
             'k_by_d' => $karyawan_by_dept,
+=======
+        $jabatan = $this->departement_id ? Departement::find($this->departement_id)->jabatan : collect();
+        // $karyawans = $jabatan ? Karyawan::where('jabatan_id', Departement::find($this->departement_id)->jabatan) : collect();
+        return view('livewire.admin.kontrak.create', [
+            'karyawan' => $karyawan,
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
             'departement' => $departement,
             'jabatan' => $jabatan,
         ]);

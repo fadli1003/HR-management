@@ -4,7 +4,11 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
     "content-hash": "3e11a73caabef7e3678577aa9dcb98a6",
+=======
+    "content-hash": "dcc2dd22ff4c9a9a473f6a619af496a8",
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3790,6 +3794,7 @@
             "time": "2025-09-04T20:59:21+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "spatie/laravel-permission",
             "version": "6.24.1",
             "source": {
@@ -3873,6 +3878,8 @@
             "time": "2026-02-09T21:10:03+00:00"
         },
         {
+=======
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
             "name": "symfony/clock",
             "version": "v7.4.0",
             "source": {
@@ -9160,5 +9167,9 @@
         "php": "^8.2"
     },
     "platform-dev": {},
+<<<<<<< HEAD
     "plugin-api-version": "2.9.0"
+=======
+    "plugin-api-version": "2.6.0"
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 }

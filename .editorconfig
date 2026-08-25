@@ -3,10 +3,18 @@ root = true
 [*]
 charset = utf-8
 end_of_line = lf
+<<<<<<< HEAD
 indent_size = 4
 indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
+=======
+indent_size = 2
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+attributes_perline = true
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
 
 [*.md]
 trim_trailing_whitespace = false
@@ -15,4 +23,8 @@ trim_trailing_whitespace = false
 indent_size = 2
 
 [compose.yaml]
+<<<<<<< HEAD
 indent_size = 4
+=======
+indent_size = 2
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7

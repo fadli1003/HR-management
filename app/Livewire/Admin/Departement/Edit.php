@@ -8,8 +8,14 @@ use Livewire\Component;
 class Edit extends Component
 {
     public $departement;
+<<<<<<< HEAD
     public function rules()
     {   
+=======
+
+    public function rules()
+    {
+>>>>>>> 629dc3786c415e1fe234684d0c21c6e170c7bef7
         return [ 'departement.nama' => 'required|string|max:255'];
     }
     public function mount($id)
