@@ -37,7 +37,7 @@ class Perusahaan extends Model
         return $this->logo ? asset('storage/' . $this->logo) : asset('img/logo_default.png');
     }
 
-    public function initials(): string
+    public function initials(): String
     {
         return Str::of($this->name)
             ->explode(' ')

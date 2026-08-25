@@ -14,7 +14,7 @@
             <div class="relative -mt-3 mb-4">
                 @if(session()->has("sukses"))
                     <x-auth-session-status class="text-center absolute text-green-300" :status="session('sukses')"></x-auth-session-status>
-                @elseif(session()->has("pesanError"))                
+                @elseif(session()->has("pesanError"))
                     <x-auth-session-status class="text-center absolute text-red-500" :status="session('pesanError')"></x-auth-session-status>
                 @endif
             </div>
@@ -23,7 +23,7 @@
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
                 </flux:navlist.group>
                 <flux:navlist.group :heading="__('Perusahaan')" class="grid">
-                    <flux:navlist.item icon="building-office" :href="route('perusahaan.index')" :current="request()->routeIs('perusahaan.index')" wire:navigate>{{ __('Perusahaan') }}</flux:navlist.item>                    
+                    <flux:navlist.item icon="building-office" :href="route('perusahaan.index')" :current="request()->routeIs('perusahaan.index')" wire:navigate>{{ __('Perusahaan') }}</flux:navlist.item>
                     <flux:navlist.item icon="plus" :href="route('perusahaan.create')" :current="request()->routeIs('perusahaan.create')" wire:navigate>{{ __('Tambah Perusahaan') }}</flux:navlist.item>
                 </flux:navlist.group>
                 <flux:navlist.group :heading="__('Departement')" class="grid">
@@ -31,7 +31,7 @@
                     <flux:navlist.item icon="plus" :href="route('departement.create')" :current="request()->routeIs('departement.create')" wire:navigate>{{ __('Tambah Departement') }}</flux:navlist.item>
                 </flux:navlist.group>
                 <flux:navlist.group :heading="__('Jabatan')" class="grid">
-                    <flux:navlist.item icon="briefcase" :href="route('jabatan.index')" :current="request()->routeIs('jabatan.index')" wire:navigate>{{ __('Jabatan') }}</flux:navlist.item>                    
+                    <flux:navlist.item icon="briefcase" :href="route('jabatan.index')" :current="request()->routeIs('jabatan.index')" wire:navigate>{{ __('Jabatan') }}</flux:navlist.item>
                     <flux:navlist.item icon="plus" :href="route('jabatan.create')" :current="request()->routeIs('jabatan.create')" wire:navigate>{{ __('Tambah Jabatan') }}</flux:navlist.item>
                 </flux:navlist.group>
                 <flux:navlist.group :heading="__('Karyawan')" class="grid">
@@ -43,21 +43,24 @@
                     <flux:navlist.item icon="" :href="route('kontrak.create')" :current="request()->routeIs('kontrak.create')" wire:navigate>{{ __('Tambah Kontrak') }}</flux:navlist.item>
                 </flux:navlist.group>
                 <flux:navlist.group :heading="__('Payroll')" class="grid">
-                    <flux:navlist.item icon="" :href="route('payroll.index')" :current="request()->routeIs('payroll.index')" wire:navigate>{{ __('Payroll') }}</flux:navlist.item>                    
+                    <flux:navlist.item icon="" :href="route('payroll.index')" :current="request()->routeIs('payroll.index')" wire:navigate>{{ __('Payroll') }}</flux:navlist.item>
                     <flux:navlist.item icon="wallet" :href="route('pembayaran.index')" :current="request()->routeIs('pembayaran.index')" wire:navigate>{{ __('Pembayaran') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 
             <flux:spacer />
             {{-- costum --}}
+            @php
+                $perusahaan = App\Models\Perusahaan::find(session('perusahaan_id'));
+            @endphp
             <flux:dropdown>
                 <flux:profile
-                 :name="App\Models\Perusahaan::find(session('perusahaan_id'))->nama ?? 'Pilih Perusahaan'" 
-                 :initials="App\Models\Perusahaan::find(session('perusahaan_id'))->initials ?? 'N/A'"
+                 :name="$perusahaan->nama ?? 'Pilih Perusahaan'"
+                 :initials="$perusahaan->initials() ?? 'N/A'"
                  icon-trailing="chevron-up-down" class="cursor-pointer"
                 />
                 <flux:menu>
-                    @foreach (auth()->user()->perusahaan as $perusahaan)                       
+                    @foreach (auth()->user()->perusahaan as $perusahaan)
                         <flux:menu.radio.group>
                             @livewire('perusahaan-switch', ['perusahaan' => $perusahaan], key($perusahaan->id))
                         </flux:menu.radio.group>
