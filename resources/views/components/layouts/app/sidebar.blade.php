@@ -56,7 +56,7 @@
             <flux:dropdown>
                 <flux:profile
                  :name="$perusahaan->nama ?? 'Pilih Perusahaan'"
-                 :initials="$perusahaan->initials() ?? 'N/A'"
+                 :initials="App\Models\Perusahaan::find(session('perusahaan_id'))->initials ?? 'N/A'"
                  icon-trailing="chevron-up-down" class="cursor-pointer"
                 />
                 <flux:menu>

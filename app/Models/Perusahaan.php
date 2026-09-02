@@ -37,12 +37,12 @@ class Perusahaan extends Model
         return $this->logo ? asset('storage/' . $this->logo) : asset('img/logo_default.png');
     }
 
-    public function initials(): String
-    {
-        return Str::of($this->name)
-            ->explode(' ')
-            ->take(2)
-            ->map(fn ($word) => Str::substr($word, 0, 1))
-            ->implode('');
-    }
+    // public function initials(): String
+    // {
+    //     return Str::of($this->name)
+    //         ->explode(' ')
+    //         ->take(2)
+    //         ->map(fn ($word) => Str::substr($word, 0, 1))
+    //         ->implode('');
+    // }
 }
